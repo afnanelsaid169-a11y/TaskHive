@@ -34,7 +34,7 @@ def task_create(request):
             try:
                 # المفتاح بتاعي هحطه هنا 
                 client = Groq(
-                    api_key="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",
+                    api_key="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 .GROQ_API_KEY",
                 )
 
                 prompt = f"What are the top 2 risks for this project? Title: {task.title}, Description: {task.description}, Category: {task.category}"
