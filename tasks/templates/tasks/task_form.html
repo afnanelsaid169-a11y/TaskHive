@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Post a New Task</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <button type="submit" class="btn">Save Task</button>
+    <a href="{% url 'home' %}" class="btn btn-cancel">Cancel</a>
+</form>
+{% endblock %}

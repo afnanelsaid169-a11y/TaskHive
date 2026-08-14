@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Open Tasks</h2>
+{% for task in tasks %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 5px;">
+        <h3><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></h3>
+        <p>Budget: ${{ task.budget }} | Category: {{ task.category }}</p>
+        <p>Posted by: {{ task.created_by.username }}</p>
+    </div>
+{% empty %}
+    <p>No open tasks yet.</p>
+{% endfor %}
+{% endblock %}

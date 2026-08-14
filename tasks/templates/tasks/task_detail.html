@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<p><b>Category:</b> {{ task.category }}</p>
+<p><b>Budget:</b> ${{ task.budget }}</p>
+<p><b>Description:</b> {{ task.description }}</p>
+<p><b>Posted by:</b> {{ task.created_by.username }}</p>
+<p><b>Status:</b> {{ task.status }}</p>
+
+<!-- AI Risk Assessment - الجديد -->
+{% if task.risk_assessment %}
+<div style="background:#fff3cd; padding:15px; border-left:5px solid #ffc107; margin:15px 0; border-radius:5px;">
+    <h4>🤖 AI Project Risk Assessment</h4>
+    <p>{{ task.risk_assessment|linebreaks }}</p>
+</div>
+{% endif %}
+
+<p style="color: red; font-weight:bold;">
+You are about to bid on this project. Ensure you can deliver before the deadline.
+</p>
+
+{% if user.is_authenticated and user != task.created_by and task.status == 'Open' %}
+<h3>Place a Bid</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ bid_form.as_p }}
+    <button type="submit" class="btn">Submit Bid</button>
+</form>
+{% endif %}
+
+<h3>Bids ({{ bids.count }})</h3>
+{% for bid in bids %}
+    <div style="border:1px solid #ddd; padding:10px; margin:5px 0; border-radius:5px;">
+        <p><b>{{ bid.freelancer.username }}</b> bid ${{ bid.amount }}</p>
+        <p>{{ bid.message }}</p>
+        {% if user == task.created_by and task.status == 'Open' %}
+            <a href="{% url 'choose_bid' task.pk bid.pk %}" class="btn" style="background:red; color:white;">Choose Winner</a>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No bids yet. Be the first!</p>
+{% endfor %}
+
+<!-- زرار الحذف -->
+{% if user == task.created_by %}
+    <form method="post" action="{% url 'task_delete' task.pk %}" style="margin-top: 20px;">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="background: #dc3545; color:white; padding:10px;" onclick="return confirm('Are you sure you want to delete this task?')">Delete Task</button>
+    </form>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Open Tasks</h2>
+
+{% for task in tasks %}
+<div class="task-card">
+    <h3><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></h3>
+    <div class="task-meta">
+        Budget: ${{ task.budget }} | Category: {{ task.category }}
+    </div>
+    <div class="task-meta">
+        Posted by: {{ task.poster.username }}
+    </div>
+</div>
+{% empty %}
+<p>No tasks available yet. Be the first to <a href="{% url 'task_create' %}">post one</a>!</p>
+{% endfor %}
+
+{% endblock %}
